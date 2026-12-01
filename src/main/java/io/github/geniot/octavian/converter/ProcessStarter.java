@@ -30,7 +30,7 @@ import java.util.concurrent.TimeUnit;
 
 @Slf4j
 public class ProcessStarter {
-    private final boolean isVerbose = false;
+    private final boolean isVerbose = true;
 
     public String xml2mei(String xml) throws Exception {
         List<String> args = new ArrayList<>(Arrays.asList(

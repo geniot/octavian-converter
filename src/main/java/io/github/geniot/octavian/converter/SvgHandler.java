@@ -57,7 +57,11 @@ public class SvgHandler extends AbstractHandler {
         }
         //for rare chords with equal number of notes at different offsets we take the last highest offset
         if (offset2count.size() > 1 && offset2count.firstEntry().getValue().equals(offset2count.lastEntry().getValue())) {
-            return offset2count.lastKey();
+            if (offset2count.size() == 2) {
+                return offset2count.firstKey();
+            } else {
+                return offset2count.lastKey();
+            }
         }
         return Collections.max(offset2count.entrySet(), Map.Entry.comparingByValue()).getKey();
     }

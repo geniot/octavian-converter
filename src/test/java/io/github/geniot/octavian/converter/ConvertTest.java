@@ -22,8 +22,8 @@ public class ConvertTest {
     static void main(String[] args) {
         try {
             System.out.println(Constants.NOTES.size());//to skip chords debugging
-            String selected = "rondo_alla_turca";
-            String instrument = "piano";
+            String selected = "green_grasshopper";
+            String instrument = "accordion-button";
             String menuJson = IOUtils.toString(new FileInputStream(basePath + instrument + "/menu.json"), StandardCharsets.UTF_8);
             MenuRoot menuRoot = jsonMapper.readValue(menuJson, MenuRoot.class);
             for (MenuItem menuItem : menuRoot.getMenuItems()) {

@@ -156,14 +156,11 @@ public class MeiHandler extends AbstractHandler {
 
     private boolean isSilent(Map.Entry<Integer, Set<String>> svgEntry) {
         for (String id : svgEntry.getValue()) {
-            if (this.tiesMap.containsValue(id)) {
-//                if (svgEntry.getValue().size() > 1) {
-//                    System.out.println("More than one note found for silent check at "+svgEntry.getKey());
-//                }
-                return true;
+            if (!this.tiesMap.containsValue(id)) {//if at least one note is not silent
+                return false;
             }
         }
-        return false;
+        return true;
     }
 
     private String findIdByValue(Map.Entry<Integer, Set<String>> entry, int value) throws Exception {

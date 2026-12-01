@@ -6,7 +6,10 @@ import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 
 import javax.xml.xpath.XPathConstants;
-import java.util.*;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
 
 @Slf4j
 public class MusicXmlHandler extends AbstractHandler {
@@ -16,11 +19,13 @@ public class MusicXmlHandler extends AbstractHandler {
         if (hand.equals(Hand.BOTH)) {
             this.fix();
         } else if (hand.equals(Hand.RIGHT)) {
+            removeByXPath("//direction/direction-type/dynamics", document);
             int removed = removeByXPath("//note[staff[text()='2']]", document);
             if (removed == 0) {
                 removeByXPath("//part[@id='P2']//note", document);
             }
         } else if (hand.equals(Hand.LEFT)) {
+            removeByXPath("//direction/direction-type/dynamics", document);
             int removed = removeByXPath("//note[staff[text()='1']]", document);
             if (removed == 0) {
                 removeByXPath("//part[@id='P1']//note", document);
@@ -49,6 +54,7 @@ public class MusicXmlHandler extends AbstractHandler {
             idNode.setNodeValue(prefix + "id" + (i + 1) + "-" + suffix + "-" + staff);
             n.getAttributes().setNamedItem(idNode);
         }
+        removeByXPath("//direction/direction-type/wedge", document);
         removeByXPath("//lyric", document);
     }
 
@@ -92,16 +98,9 @@ public class MusicXmlHandler extends AbstractHandler {
     }
 
     public String[] getTitleAndAuthor() throws Exception {
-        List<String> titleAndAuthor = new ArrayList<>();
-        NodeList searchResultsList = (NodeList) xpath.compile("//credit-words").evaluate(document, XPathConstants.NODESET);
-        for (int i = 0; i < searchResultsList.getLength(); i++) {
-            Node n = searchResultsList.item(i);
-            titleAndAuthor.add(n.getTextContent());
-        }
-        if (titleAndAuthor.size() != 2) {
-            log.error("Title and Author are not correct");
-        }
-        return titleAndAuthor.toArray(new String[0]);
+        String title = (String) xpath.compile("//credit/credit-type[text()='title']/following-sibling::credit-words/text()").evaluate(document, XPathConstants.STRING);
+        String composer = (String) xpath.compile("//credit/credit-type[text()='composer']/following-sibling::credit-words/text()").evaluate(document, XPathConstants.STRING);
+        return new String[]{title, composer};
     }
 
     public Instrument getInstrument() throws Exception {
